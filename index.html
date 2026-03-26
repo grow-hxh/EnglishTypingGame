@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="SpellQuest - 英语拼写与打字趣味练习">
+  <title>SpellQuest - 趣味英语拼写挑战</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 星空背景 Canvas -->
+  <canvas id="starfield"></canvas>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-container">
+    
+    <!-- 首页 / 模式选择屏 -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <h1 class="glitch" data-text="SpellQuest">SpellQuest</h1>
+        <p class="subtitle">探索单词宇宙，挑战指尖极速</p>
+      </div>
+
+      <div class="glass-panel">
+        <div class="setup-group">
+          <h2>1. 选择你的等级</h2>
+          <div class="radio-group">
+            <label class="grade-label">
+              <input type="radio" name="grade" value="primary" checked>
+              <div class="grade-card">
+                <span class="icon">🚀</span>
+                <span>小学基础</span>
+              </div>
+            </label>
+            <label class="grade-label">
+              <input type="radio" name="grade" value="middle">
+              <div class="grade-card">
+                <span class="icon">🛸</span>
+                <span>初中进阶</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <h2>2. 选择挑战模式</h2>
+          <div class="mode-grid">
+            <button class="mode-btn" data-mode="spell">
+              <div class="mode-icon">📚</div>
+              <div class="mode-info">
+                <h3>拼写挑战</h3>
+                <p>看中文和音标，从容打出正确单词</p>
+              </div>
+            </button>
+            <button class="mode-btn" data-mode="speed">
+              <div class="mode-icon">⚡</div>
+              <div class="mode-info">
+                <h3>极速打字</h3>
+                <p>60秒狂飙，Combo连击获取超高分</p>
+              </div>
+            </button>
+            <button class="mode-btn" data-mode="memory">
+              <div class="mode-icon">👁️</div>
+              <div class="mode-info">
+                <h3>记忆闪现</h3>
+                <p>单词出现3秒即消失，考验你的短时记忆</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游戏界面屏 -->
+    <section id="screen-game" class="screen">
+      <header class="game-header">
+        <button id="btn-quit" class="btn-icon">✖️ 退出</button>
+        <div class="stats">
+          <div id="stat-score" class="stat-badge">
+            <span class="label">分数</span>
+            <span class="value">0</span>
+          </div>
+          <div id="stat-combo" class="stat-badge hidden">
+            <span class="label">Combo</span>
+            <span class="value">x1</span>
+          </div>
+          <div id="stat-time" class="stat-badge hidden">
+            <span class="label">时间</span>
+            <span class="value">60s</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-area">
+        <div id="word-display" class="glass-panel main-word-card">
+          <div id="cn-hint" class="hint-cn">准备就绪</div>
+          <div id="en-target" class="target-en">Type Here</div>
+          <div id="phonetic-hint" class="hint-phonetic">/redi/</div>
+        </div>
+
+        <div class="input-area">
+          <input type="text" id="word-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="输入英文单词...">
+          <div id="feedback-ring" class="feedback-ring"></div>
+        </div>
+      </div>
+      
+      <!-- 虚拟键盘可视化 (可选功能，辅助反馈) -->
+      <div id="keyboard-visualizer" class="keyboard-visualizer hidden-mobile">
+        <!-- JS 动态生成 -->
+      </div>
+    </section>
+
+    <!-- 结果屏 -->
+    <section id="screen-result" class="screen">
+      <div class="glass-panel result-card">
+        <h2>任务完成！</h2>
+        <div class="final-score">
+          <span class="score-label">总得分</span>
+          <span class="score-number" id="final-score-val">0</span>
+        </div>
+        <div class="result-details">
+          <div class="detail-item">
+            <span>最高连击</span>
+            <span id="final-max-combo">0</span>
+          </div>
+          <div class="detail-item">
+            <span>正确单词</span>
+            <span id="final-correct-words">0</span>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-retry" class="btn primary-btn">再次挑战 🔄</button>
+          <button id="btn-home" class="btn secondary-btn">返回主页 🏠</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
